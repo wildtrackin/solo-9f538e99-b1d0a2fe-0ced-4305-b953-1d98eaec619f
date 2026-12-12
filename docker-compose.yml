@@ -1,0 +1,14 @@
+# 试验箱观察窗无水时段服务
+# 启动: docker compose up --build
+# 调用: curl -X POST localhost:8080/exposure \
+#         -H 'Content-Type: application/json' \
+#         -d '{"precool_ms":200,"saturation_g_m3":12}'
+services:
+  exposure:
+    build: .
+    image: exposure-solver:latest
+    ports:
+      - "8080:8080"
+    environment:
+      EXPOSURE_PORT: 8080
+    restart: unless-stopped
